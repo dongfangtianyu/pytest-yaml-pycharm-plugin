@@ -1,0 +1,83 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>io.sanmu.pytest.yaml</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>PyTest Yaml</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor email="dongfangtianyu@gmail.com" url="https://pytest-yaml-doc.pages.dev/">sanmu</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+<p><b>PyTest YAML</b> provides deep integration for <code>pytest-yaml-sanmu</code> test cases in PyCharm.</p>
+
+<p>The plugin treats YAML files matching the pattern (default <code>test_*.yaml</code>) as executable test sources, bridging the gap between text formats and the PyTest execution environment.</p>
+
+<p><b>Key Features:</b></p>
+<ul>
+    <li><b>Syntax Validation:</b> Real-time validation against the <code>pytest-yaml-sanmu</code> specification and your custom steps.</li>
+    <li><b>Intelligent Completion:</b> Context-aware code completion for step keys and properties based on your schema configuration.</li>
+    <li><b>Convenient Execution:</b> Run YAML tests directly from the editor gutter or context menu.</li>
+    <li><b>Run Configurations:</b> Full support for Environment Variables, Python Interpreter selection, and PyTest arguments.</li>
+</ul>
+
+<p>It works out of the box and supports flexible configuration for schema paths (Directory or File mode).</p>
+
+<br/>
+
+<p><b>PyTest YAML</b> 插件为 PyCharm 提供了对 <code>pytest-yaml-sanmu</code> 测试用例的深度集成。</p>
+
+<p>该插件将符合模式（默认为 <code>test_*.yaml</code>）的 YAML 文件识别为测试文件，旨在弥合文本格式与 PyTest 执行环境之间的差异。</p>
+
+<p><b>主要功能：</b></p>
+<ul>
+    <li><b>语法校验：</b>基于 <code>pytest-yaml-sanmu</code> 规范及用户自定义步骤的实时校验与报错。</li>
+    <li><b>智能补全：</b>基于您的 Schema 配置，提供步骤关键字和属性的上下文感知代码补全。</li>
+    <li><b>便捷执行：</b>支持直接在编辑器行号栏或右键菜单中一键运行 YAML 测试。</li>
+    <li><b>运行配置：</b>完整集成 PyCharm 运行配置，支持自定义环境变量、Python 解释器及 PyTest 参数。</li>
+</ul>
+
+<p>插件开箱即用，并支持灵活的 Schema 路径配置（目录模式或文件模式）。</p>
+]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.python</depends>
+    <depends>com.intellij.modules.json</depends>
+    <depends>org.jetbrains.plugins.yaml</depends>
+
+    <!-- Extension points defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- 1. 声明一个新的运行配置类型 -->
+        <configurationType implementation="io.sanmu.pytest.yaml.run.PytestYamlRunConfigurationType"/>
+
+        <!-- 2. 声明一个运行配置生成器，用于从上下文（例如右键菜单）创建运行配置 -->
+        <runConfigurationProducer implementation="io.sanmu.pytest.yaml.run.PytestYamlRunConfigurationProducer"/>
+
+        <!-- 3. 声明一个项目级别的设置页面 -->
+        <projectConfigurable parentId="tools" instance="io.sanmu.pytest.yaml.settings.PytestYamlSettingsConfigurable"
+                             id="io.sanmu.pytest.yaml.settings.PytestYamlSettingsConfigurable"
+                             displayName="PyTestYAML"/>
+
+        <!-- 4. 声明一个运行行标记贡献者，在YAML文件的name字段旁显示运行图标 -->
+        <runLineMarkerContributor language="yaml"
+                                  implementationClass="io.sanmu.pytest.yaml.run.PytestYamlRunLineMarkerContributor"/>
+
+        <!-- 6. 声明编辑器通知提供者，用于提示缺失依赖 -->
+        <editorNotificationProvider implementation="io.sanmu.pytest.yaml.notifications.PytestYamlEditorNotificationProvider"/>
+
+        <!-- 7. 声明通知组，用于显示气泡通知 -->
+        <notificationGroup id="PyTestYAML Notifications" displayType="BALLOON"/>
+    </extensions>
+    <!-- 针对JavaScript命名空间的扩展点 -->
+    <extensions defaultExtensionNs="JavaScript">
+        <!-- 5. 声明一个JSON Schema提供者工厂，为YAML文件提供Schema支持 -->
+        <JsonSchema.ProviderFactory implementation="io.sanmu.pytest.yaml.schema.PytestYamlSchemaProviderFactory"/>
+    </extensions>
+</idea-plugin>
